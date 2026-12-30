@@ -1,40 +1,34 @@
 # Technical Decision Note
 ## A Secure AI-Powered Retail Store Operations Support and Issue-Triage System
 
-### 1. Architecture and design decisions
+### 1. Architecture and design
 
-The prototype uses a hybrid architecture to classify and analyse retail store support requests. A custom text-classification model predicts one of four operational categories: billing, delivery, service or technical. Amazon Bedrock is intended to provide further analysis, including summaries, urgency assessment and recommended actions. This separates predictable category classification from broader language understanding.
+The prototype combines a custom text classifier with a foundation-model analysis workflow. The classifier predicts billing, delivery, service or technical categories using TF-IDF features and logistic regression. Amazon Bedrock is intended to generate summaries, assess urgency and recommend actions.
 
-The custom model uses TF-IDF features and logistic regression. Synthetic retail support data is used to avoid exposing real customer information. The foundation-model component uses an event-driven AWS design with Lambda, S3, EventBridge and DynamoDB. The implementation supports mock Bedrock mode for local testing.
+The foundation-model workflow uses AWS Lambda, S3, EventBridge and DynamoDB. Synthetic retail support data is used for model development, and mock Bedrock mode supports local testing.
 
 ### 2. Model evaluation and release control
 
-The pipeline definition separates training, evaluation and conditional model registration. The evaluation gate checks billing recall against a configurable minimum threshold of 0.50. A passing candidate is configured for registration with `PendingManualApproval`, keeping approval separate from model evaluation.
+The SageMaker pipeline definition separates training, evaluation and conditional model registration. A quality gate checks billing recall against a configurable minimum of 0.50. Passing candidates are registered with `PendingManualApproval`, separating automated evaluation from release approval.
 
-The local evaluation used 160 synthetic records: 120 for training and 40 for testing. It achieved 87.5% accuracy and 100% billing recall. Four local quality-gate tests cover passing and failing evaluation scenarios.
+Evaluation on 40 held-out records, from a dataset of 160 synthetic records, achieved 87.5% accuracy and 100% billing recall. Four local tests cover passing and failing quality-gate scenarios.
 
-The repository defines a separate GitHub Actions deployment workflow for approved model packages. However, neither the SageMaker pipeline nor the GitHub deployment workflow has been executed in AWS. No live model package has been registered or endpoint deployed.
+A separate GitHub Actions workflow is defined for deploying approved model packages. However, the SageMaker pipeline and deployment workflow have not been executed in AWS.
 
 ### 3. Foundation-model safety
 
-The analysis workflow masks detected sensitive information before sending complaint text to the classifier or foundation model. It validates model responses, checks expected categories and output fields, and applies safety checks before results are used downstream. Low-confidence classification results are routed for manual review. Foundation-model dependency failures are handled without proceeding as if analysis had succeeded.
+Detected sensitive information is masked before complaint text is sent to the classifier or foundation model. Model responses are validated for expected fields and values, with safety checks before downstream use. Low-confidence classifications are routed for manual review. Foundation-model failures do not proceed as successful analyses.
 
-The masking implementation uses regular expressions and format checks. It is not guaranteed to detect every personal identifier. In addition, the original complaint is stored in S3 before masking; encryption is configured, but production deployment would require carefully reviewed access controls and retention policies.
-
-Local tests exercise the mock Bedrock path, output validation, sensitive-data handling and failure scenarios. A successful live Bedrock invocation has not been demonstrated.
+PII detection uses regular expressions and format checks; it cannot guarantee detection of every identifier. The original complaint is stored in S3 before masking, so production use requires carefully reviewed access controls and retention policies. Local tests cover masking, output validation, mock inference and failure scenarios. A live Bedrock invocation has not been demonstrated.
 
 ### 4. Deployment, authentication and rollback
 
-The custom-model serving container supports health checks and versioned inference. Local container tests verify successful inference and rejection of malformed requests. The local HTTP endpoint is not authenticated; the intended deployed SageMaker endpoint relies on AWS IAM-based invocation. Authenticated inference against a deployed endpoint has not been verified.
+The custom serving container supports health checks and versioned inference. Local container tests verify inference and malformed-request rejection. The intended SageMaker endpoint uses IAM-based invocation, but authenticated inference against a deployed endpoint has not been verified. Deployment scripts define a CloudFormation-based blue/green update, rollback handling and post-deployment checks; these have not been exercised against live infrastructure.
 
-The deployment scripts define a CloudFormation-based blue/green endpoint update, rollback handling and post-deployment verification. Rollback-wait behaviour was tested locally. No live deployment or rollback was performed.
-
-The foundation-model SAM template defines the serverless workflow, but its API Gateway endpoint does not currently configure authentication. This must be addressed before production use.
+The foundation-model API Gateway endpoint does not currently configure authentication and requires this control before production use.
 
 ### 5. Verification and limitations
 
-Local evidence includes model evaluation, container smoke tests, quality-gate tests, foundation-model unit tests, local classifier-to-analysis integration, and SAM validation and build results. The local classifier integration test used the trained model; Bedrock remained mocked.
+Evidence includes model evaluation, container smoke tests, quality-gate tests, foundation-model tests, local integration with the trained classifier, and SAM validation and build results. Bedrock remained mocked during local integration.
 
-AWS deployment was not performed. CloudFormation validation was blocked by an AWS Organizations service control policy. No AWS resources were created. Consequently, live SageMaker registration, authenticated endpoint inference, GitHub deployment, Bedrock invocation and cloud rollback remain unverified.
-
-The prototype demonstrates the implementation and local testing of the main workflows, but it does not claim successful end-to-end cloud deployment. These cloud-specific capabilities require an authorised AWS environment and further verification.
+No AWS resources were created. CloudFormation validation was blocked by an AWS Organizations service control policy. Consequently, live SageMaker registration, authenticated endpoint inference, GitHub deployment, Bedrock invocation and cloud rollback remain unverified. The submission demonstrates locally tested components and deployment definitions, not a completed end-to-end cloud deployment.

@@ -42,7 +42,7 @@ Resources:
             Statement:
               - Effect: Allow
                 Action: s3:GetObject
-                Resource: !Sub 'arn:${AWS::Partition}:s3:::${ArtifactBucket}/training-output/*/model.tar.gz'
+                Resource: !Sub 'arn:${AWS::Partition}:s3:::${ArtifactBucket}/training-output/*/output/model.tar.gz'
               - Effect: Allow
                 Action: s3:ListBucket
                 Resource: !Sub 'arn:${AWS::Partition}:s3:::${ArtifactBucket}'

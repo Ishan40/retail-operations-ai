@@ -46,7 +46,7 @@ repository_uri=$(asset_output ImageRepositoryUri)
 digest="${image_uri##*@sha256:}"
 if [[ "$bucket" == None || -z "$bucket" || "$repository_uri" == None || -z "$repository_uri" ||
       "$image_uri" != "$repository_uri@sha256:"* || ! "$digest" =~ ^[0-9a-f]{64}$ ||
-      "$model_uri" != "s3://$bucket/training-output/"*/model.tar.gz ||
+      "$model_uri" != "s3://$bucket/training-output/"*/output/model.tar.gz ||
       ! "$version" =~ ^[A-Za-z0-9][A-Za-z0-9._-]{0,120}$ || ! "$instance_type" =~ ^ml\.[a-z0-9]+\.[a-z0-9]+$ ]]; then
   echo "Package is missing a release version, serving type, or pinned asset from this workshop." >&2
   exit 2
@@ -154,7 +154,7 @@ baseline_assets=$(aws cloudformation describe-stacks --stack-name "$stack" \
   --output text)
 IFS=$'\t' read -r baseline_bucket baseline_key <<< "$baseline_assets"
 if [[ "$status" != InService || -z "$baseline_config" || "$baseline_config" == None ||
-      "$baseline_bucket" != "$bucket" || "$baseline_key" != training-output/*/model.tar.gz ||
+      "$baseline_bucket" != "$bucket" || "$baseline_key" != training-output/*/output/model.tar.gz ||
       "$baseline_key" == "$artifact_key" ]]; then
   echo "The rollback drill requires a workshop endpoint InService on a different approved release." >&2
   exit 2

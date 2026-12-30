@@ -1,0 +1,100 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: SageMaker AI real-time complaint classification workshop
+Parameters:
+  ArtifactBucket:
+    Type: String
+  ArtifactKey:
+    Type: String
+  ImageUri:
+    Type: String
+    Description: Immutable ECR image reference with a sha256 digest
+    AllowedPattern: '.+@sha256:[a-f0-9]{64}'
+  InstanceType:
+    Type: String
+    Default: ml.t2.medium
+  ExistingModelExecutionRoleArn:
+    Type: String
+    Description: ModelExecutionRoleArn from the GitHub deployment IAM stack.
+    AllowedPattern: 'arn:[a-z0-9-]+:iam::[0-9]{12}:role/[A-Za-z0-9+=,.@_/-]+'
+  EnableDeploymentGuardrails:
+    Type: String
+    AllowedValues: ['true', 'false']
+    Default: 'false'
+Conditions:
+  GuardedRelease: !Equals [!Ref EnableDeploymentGuardrails, 'true']
+Resources:
+  EndpointLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/sagemaker/Endpoints/${AWS::StackName}'
+      RetentionInDays: 7
+  Model:
+    Type: AWS::SageMaker::Model
+    Properties:
+      ExecutionRoleArn: !Ref ExistingModelExecutionRoleArn
+      Tags:
+        - Key: WorkshopStack
+          Value: !Ref AWS::StackName
+      EnableNetworkIsolation: true
+      PrimaryContainer:
+        Image: !Ref ImageUri
+        ModelDataUrl: !Sub 's3://${ArtifactBucket}/${ArtifactKey}'
+  EndpointConfig:
+    Type: AWS::SageMaker::EndpointConfig
+    Properties:
+      Tags:
+        - Key: WorkshopStack
+          Value: !Ref AWS::StackName
+      ProductionVariants:
+        - VariantName: AllTraffic
+          InitialInstanceCount: 1
+          InitialVariantWeight: 1
+          InstanceType: !Ref InstanceType
+          ModelName: !GetAtt Model.ModelName
+  CandidateModelLatencyAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Condition: GuardedRelease
+    Properties:
+      AlarmName: !Sub '${AWS::StackName}-candidate-model-latency'
+      AlarmDescription: Candidate configuration model latency during the guarded update
+      Namespace: AWS/SageMaker
+      MetricName: ModelLatency
+      Dimensions:
+        - Name: EndpointName
+          Value: !Ref AWS::StackName
+        - Name: VariantName
+          Value: AllTraffic
+        - Name: EndpointConfigName
+          Value: !GetAtt EndpointConfig.EndpointConfigName
+      Statistic: Average
+      Period: 60
+      EvaluationPeriods: 1
+      DatapointsToAlarm: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+  Endpoint:
+    Type: AWS::SageMaker::Endpoint
+    Properties:
+      EndpointName: !Ref AWS::StackName
+      EndpointConfigName: !GetAtt EndpointConfig.EndpointConfigName
+      DeploymentConfig: !If
+        - GuardedRelease
+        - AutoRollbackConfiguration:
+            Alarms:
+              - AlarmName: !Ref CandidateModelLatencyAlarm
+          BlueGreenUpdatePolicy:
+            TrafficRoutingConfiguration:
+              Type: ALL_AT_ONCE
+              WaitIntervalInSeconds: 0
+            TerminationWaitInSeconds: 600
+            MaximumExecutionTimeoutInSeconds: 1800
+        - !Ref AWS::NoValue
+Outputs:
+  EndpointName:
+    Value: !GetAtt Endpoint.EndpointName
+  Logs:
+    Value: !Ref EndpointLogs
+  CandidateAlarmName:
+    Condition: GuardedRelease
+    Value: !Ref CandidateModelLatencyAlarm

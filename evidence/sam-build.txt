@@ -1,0 +1,24 @@
+Building codeuri: /home/cloudshell-user/retail-operations-ai/foundation-model/src/ingest runtime: python3.12 architecture: x86_64 functions: IngestFunction
+requirements.txt file not found. Continuing the build without dependencies.
+ Running PythonPipBuilder:CopySource
+Building codeuri: /home/cloudshell-user/retail-operations-ai/foundation-model/src/query runtime: python3.12 architecture: x86_64 functions: QueryFunction
+requirements.txt file not found. Continuing the build without dependencies.
+ Running PythonPipBuilder:CopySource
+Building codeuri: /home/cloudshell-user/retail-operations-ai/foundation-model/src/analyze runtime: python3.12 architecture: x86_64 functions: AnalyzeFunction
+requirements.txt file not found. Continuing the build without dependencies.
+ Running PythonPipBuilder:CopySource
+Building codeuri: /home/cloudshell-user/retail-operations-ai/foundation-model/src/action runtime: python3.12 architecture: x86_64 functions: ActionFunction
+requirements.txt file not found. Continuing the build without dependencies.
+ Running PythonPipBuilder:CopySource
+
+Build Succeeded
+
+Built Artifacts  : .aws-sam/build
+Built Template   : .aws-sam/build/template.yaml
+
+Commands you can use next
+=========================
+[*] Validate SAM template: sam validate
+[*] Invoke Function: sam local invoke
+[*] Test Function in the Cloud: sam sync --stack-name {{stack-name}} --watch
+[*] Deploy: sam deploy --guided

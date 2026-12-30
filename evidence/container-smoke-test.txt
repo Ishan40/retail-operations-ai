@@ -1,0 +1,144 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 634B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.13.14-slim
+#2 DONE 0.5s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 190B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 4.43kB done
+#4 DONE 0.0s
+
+#5 [base 1/4] FROM docker.io/library/python:3.13.14-slim@sha256:9662417aace5ae7b8e2609cce472b72a8958e134ba372808abe9cc1a0c0125e6
+#5 resolve docker.io/library/python:3.13.14-slim@sha256:9662417aace5ae7b8e2609cce472b72a8958e134ba372808abe9cc1a0c0125e6 0.0s done
+#5 sha256:9662417aace5ae7b8e2609cce472b72a8958e134ba372808abe9cc1a0c0125e6 10.37kB / 10.37kB done
+#5 sha256:69e18bd8d831d88e0ef70239dc7771ab7c28bc296ae78ac75cde71e60aa4434f 1.75kB / 1.75kB done
+#5 sha256:27a284fccbb0baab3888a9baf24f6fedcbf669747513bf277213bcc83f47044f 5.51kB / 5.51kB done
+#5 sha256:26c307b5e35a59ce911f5fde5b9458120ec8734e831ea2da5649a9ad14abfd3d 7.34MB / 29.78MB 0.1s
+#5 sha256:b07d7dc8cffa92d40bc6200f68e319be23b12c64ad7ad56d63131bdefe693985 0B / 1.29MB 0.1s
+#5 sha256:8ad573e28f2289f32f3b3d92e35aace6d3c744693e5de61a0f2ec1cea46a2a67 0B / 11.89MB 0.1s
+#5 sha256:26c307b5e35a59ce911f5fde5b9458120ec8734e831ea2da5649a9ad14abfd3d 16.78MB / 29.78MB 0.2s
+#5 sha256:b07d7dc8cffa92d40bc6200f68e319be23b12c64ad7ad56d63131bdefe693985 1.29MB / 1.29MB 0.1s done
+#5 sha256:8ad573e28f2289f32f3b3d92e35aace6d3c744693e5de61a0f2ec1cea46a2a67 9.44MB / 11.89MB 0.2s
+#5 sha256:de0b1452b50bdbb7be92daccff5c95fbea4450ebde338a4a3833a93b077c6409 249B / 249B 0.2s done
+#5 sha256:26c307b5e35a59ce911f5fde5b9458120ec8734e831ea2da5649a9ad14abfd3d 28.31MB / 29.78MB 0.3s
+#5 sha256:8ad573e28f2289f32f3b3d92e35aace6d3c744693e5de61a0f2ec1cea46a2a67 11.89MB / 11.89MB 0.2s done
+#5 sha256:26c307b5e35a59ce911f5fde5b9458120ec8734e831ea2da5649a9ad14abfd3d 29.78MB / 29.78MB 0.3s done
+#5 extracting sha256:26c307b5e35a59ce911f5fde5b9458120ec8734e831ea2da5649a9ad14abfd3d
+#5 extracting sha256:26c307b5e35a59ce911f5fde5b9458120ec8734e831ea2da5649a9ad14abfd3d 2.1s done
+#5 extracting sha256:b07d7dc8cffa92d40bc6200f68e319be23b12c64ad7ad56d63131bdefe693985
+#5 extracting sha256:b07d7dc8cffa92d40bc6200f68e319be23b12c64ad7ad56d63131bdefe693985 0.5s done
+#5 extracting sha256:8ad573e28f2289f32f3b3d92e35aace6d3c744693e5de61a0f2ec1cea46a2a67
+#5 extracting sha256:8ad573e28f2289f32f3b3d92e35aace6d3c744693e5de61a0f2ec1cea46a2a67 1.3s done
+#5 extracting sha256:de0b1452b50bdbb7be92daccff5c95fbea4450ebde338a4a3833a93b077c6409
+#5 extracting sha256:de0b1452b50bdbb7be92daccff5c95fbea4450ebde338a4a3833a93b077c6409 done
+#5 DONE 5.0s
+
+#6 [base 2/4] WORKDIR /opt/program
+#6 DONE 0.6s
+
+#7 [base 3/4] COPY requirements.txt .
+#7 DONE 0.7s
+
+#8 [base 4/4] RUN python -m pip install --no-cache-dir -r requirements.txt
+#8 3.277 Collecting scikit-learn==1.9.1 (from -r requirements.txt (line 1))
+#8 3.351   Downloading scikit_learn-1.9.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+#8 3.369 Collecting joblib==1.6.0 (from -r requirements.txt (line 2))
+#8 3.372   Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+#8 3.570 Collecting numpy==2.5.4 (from -r requirements.txt (line 3))
+#8 3.574   Downloading numpy-2.5.4-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+#8 3.692 Collecting scipy==1.18.1 (from -r requirements.txt (line 4))
+#8 3.698   Downloading scipy-1.18.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+#8 3.722 Collecting threadpoolctl==3.8.0 (from -r requirements.txt (line 5))
+#8 3.729   Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+#8 3.762 Collecting narwhals>=2.0.1 (from scikit-learn==1.9.1->-r requirements.txt (line 1))
+#8 3.765   Downloading narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)
+#8 3.776 Collecting cloudpickle>=3.0 (from joblib==1.6.0->-r requirements.txt (line 2))
+#8 3.779   Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+#8 3.788 Downloading scikit_learn-1.9.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.1 MB)
+#8 3.816    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.1/9.1 MB 394.2 MB/s  0:00:00
+#8 3.820 Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+#8 3.826 Downloading numpy-2.5.4-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.7 MB)
+#8 3.869    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.7/16.7 MB 404.2 MB/s  0:00:00
+#8 3.873 Downloading scipy-1.18.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+#8 3.972    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 367.1 MB/s  0:00:00
+#8 3.976 Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+#8 3.980 Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+#8 3.985 Downloading narwhals-2.31.0-py3-none-any.whl (510 kB)
+#8 4.219 Installing collected packages: threadpoolctl, numpy, narwhals, cloudpickle, scipy, joblib, scikit-learn
+#8 14.10
+#8 14.10 Successfully installed cloudpickle-3.1.3 joblib-1.6.0 narwhals-2.31.0 numpy-2.5.4 scikit-learn-1.9.1 scipy-1.18.1 threadpoolctl-3.8.0
+#8 14.10 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#8 14.10
+#8 14.10 [notice] A new release of pip is available: 26.1.2 -> 26.3.1
+#8 14.10 [notice] To update, run: pip install --upgrade pip
+#8 DONE 14.2s
+
+#9 [training 1/1] COPY src/train.py src/dataset.py src/evaluate.py ./
+#9 DONE 1.7s
+
+#10 exporting to image
+#10 exporting layers
+#10 exporting layers 3.7s done
+#10 writing image sha256:31943284d1bb7598f6b4f58c74329fa6a0673162acdd430b804c065dfde1bab8 done
+#10 naming to docker.io/library/complaint-workshop:ci-training done
+#10 DONE 3.7s
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 634B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.13.14-slim
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 190B done
+#3 DONE 0.0s
+
+#4 [base 1/4] FROM docker.io/library/python:3.13.14-slim@sha256:9662417aace5ae7b8e2609cce472b72a8958e134ba372808abe9cc1a0c0125e6
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 4.07kB done
+#5 DONE 0.0s
+
+#6 [base 2/4] WORKDIR /opt/program
+#6 CACHED
+
+#7 [base 3/4] COPY requirements.txt .
+#7 CACHED
+
+#8 [base 4/4] RUN python -m pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+
+#9 [serving 1/1] COPY src/serve.py .
+#9 DONE 2.9s
+
+#10 exporting to image
+#10 exporting layers
+#10 exporting layers 0.8s done
+#10 writing image sha256:f8e519e2916a11b50b4212bb50765829885d345851bb035a552c6da91c9f3cfc done
+#10 naming to docker.io/library/complaint-workshop:ci-serving done
+#10 DONE 0.8s
+Saved model to: /opt/ml/model/complaint_classifier.joblib
+{
+  "modelVersion": "ci-smoke",
+  "test_count": 40,
+  "billing_test_count": 10,
+  "multiclass_classification_metrics": {
+    "accuracy": {
+      "value": 0.875
+    },
+    "billing_recall": {
+      "value": 1.0
+    }
+  }
+}
+Container contract passed: health, versioned inference, and HTTP 400 for malformed input.

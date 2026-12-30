@@ -1,0 +1,9 @@
+test_default_threshold_is_050 (test_quality_gate.TestModelRegistrationGate.test_default_threshold_is_050) ... ok
+test_failing_model_cannot_select_registration_branch (test_quality_gate.TestModelRegistrationGate.test_failing_model_cannot_select_registration_branch) ... ok
+test_model_above_threshold_selects_registration_branch (test_quality_gate.TestModelRegistrationGate.test_model_above_threshold_selects_registration_branch) ... ok
+test_passing_model_selects_registration_branch (test_quality_gate.TestModelRegistrationGate.test_passing_model_selects_registration_branch) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.031s
+
+OK

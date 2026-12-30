@@ -1,0 +1,10 @@
+{
+  "resource": "/complaints",
+  "path": "/complaints",
+  "httpMethod": "POST",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "body": "{\"channel\":\"email\",\"message\":\"Our store has received an invoice with a duplicate charge for the latest supplier delivery. Please investigate the payment discrepancy.\"}",
+  "isBase64Encoded": false
+}

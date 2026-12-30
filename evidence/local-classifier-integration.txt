@@ -1,0 +1,24 @@
+LOCAL SAGEMAKER CLASSIFIER INTEGRATION
+======================================
+Model version: retail-operations-v1
+Classifier: Docker serving image
+Foundation model: mocked Bedrock adapter
+
+Starting local classifier...
+d987e26442ed243edf2b650a60879ab9915a496254e1ab7e79097a1cd5fded1f
+Waiting for health endpoint...
+curl: (52) Empty reply from server
+curl: (56) Recv failure: Connection reset by peer
+{"status": "ok"}
+===== ACTUAL CLASSIFIER INFERENCE =====
+{"category": "delivery", "score": 0.30217329382705155, "modelVersion": "retail-operations-v1"}
+===== FOUNDATION-MODEL INTEGRATION TEST =====
+test_real_classifier_drives_manual_review (test_analyze_sagemaker_integration.TestLocalClassifierIntegration.test_real_classifier_drives_manual_review) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.013s
+
+OK
+{"level": "INFO", "message": "Retail operations analysis completed", "classifierCategory": "delivery", "classifierScore": 0.30217329382705155, "finalCategory": "other", "manualReview": true}
+
+Integration evidence completed successfully.

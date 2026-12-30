@@ -1,0 +1,161 @@
+text,label
+The supplier invoice lists 120 cases but our purchase order was for 100.,billing
+We were charged the old contract price instead of the agreed discounted rate.,billing
+The invoice total does not match the quantities recorded on the goods receipt.,billing
+A duplicate payment appears to have been made for the same supplier invoice.,billing
+The tax calculation on the latest wholesale invoice is incorrect.,billing
+The supplier has not issued the credit note for the returned stock.,billing
+The payment terms on the invoice differ from our agreed thirty-day terms.,billing
+The invoice includes a handling fee that was not approved in the purchase order.,billing
+Our account statement shows an overdue balance for an invoice already settled.,billing
+The unit cost for cooking oil is higher than the price confirmed by procurement.,billing
+The supplier applied the wrong currency conversion to the imported goods invoice.,billing
+A delivery charge has been added even though the order qualified for free delivery.,billing
+The invoice references a purchase order that belongs to another store.,billing
+The supplier charged us for promotional display materials that were supplied free.,billing
+The credit amount for damaged cartons is missing from the monthly statement.,billing
+The invoice has the wrong store cost centre and cannot be processed.,billing
+We received two invoices for the same weekly replenishment order.,billing
+The supplier's statement does not include the payment transferred last Friday.,billing
+The agreed rebate has not been deducted from the quarterly supplier invoice.,billing
+The invoice quantity for bottled water is greater than the quantity accepted by the store.,billing
+A deposit was deducted twice from the payment for the new freezer units.,billing
+The supplier billed us for an item that was cancelled before dispatch.,billing
+The purchase order price and the invoice price for rice are different.,billing
+The invoice tax category for chilled products appears to be incorrect.,billing
+Our finance team cannot reconcile the supplier balance with the invoices received.,billing
+The early payment discount was not applied to the amount due.,billing
+The supplier has allocated our payment to the wrong invoice reference.,billing
+An additional monthly service charge appears on the refrigeration maintenance invoice.,billing
+The invoice lists a different pack size from the one agreed in the quotation.,billing
+We need a corrected invoice because the supplier's registered business details are wrong.,billing
+The supplier charged for 50 display stands although only 30 were ordered.,billing
+The outstanding amount includes a credit note that was already applied last month.,billing
+The invoice was issued before the agreed delivery milestone was completed.,billing
+The wholesale price increase was applied before the contract effective date.,billing
+Our payment was rejected because the supplier account details on the invoice are inconsistent.,billing
+The invoice total includes a penalty fee that procurement did not approve.,billing
+The supplier has not confirmed receipt of the payment made against invoice 4582.,billing
+The monthly statement contains an unexplained adjustment to our account balance.,billing
+The invoice for cleaning materials includes products that were not on the purchase order.,billing
+Please review the mismatch between the supplier quotation and the final billed amount.,billing
+The morning replenishment truck has not arrived at the store.,delivery
+The shipment delivered today contains fewer cartons than the dispatch note states.,delivery
+Several cartons of fresh produce arrived crushed and cannot be placed on shelves.,delivery
+The supplier delivered the order to our branch in the wrong town.,delivery
+The frozen food shipment arrived above the required temperature range.,delivery
+Our scheduled dairy delivery was postponed without any notice to the store.,delivery
+The delivery driver arrived outside the agreed receiving window.,delivery
+The shipment tracking status has not changed since the goods left the distribution centre.,delivery
+Only half of the ordered bottled water was delivered to the branch.,delivery
+The truck arrived but the supplier's delivery documents were missing.,delivery
+A pallet of rice was left at the wrong loading bay and has not been transferred to our store.,delivery
+The replacement stock promised for yesterday is still in transit.,delivery
+The supplier sent the wrong flavour variants in today's snack delivery.,delivery
+The chilled products arrived with damaged packaging and leaking containers.,delivery
+Our store has not received the promotional stock scheduled for this weekend.,delivery
+The delivery was marked complete but no vehicle arrived at the receiving area.,delivery
+The distribution centre sent stock intended for another branch.,delivery
+The courier has returned the shipment without attempting delivery at the store.,delivery
+The fresh fish delivery arrived several hours after the agreed time.,delivery
+The number of vegetable crates received does not match the dispatch manifest.,delivery
+The supplier has not arranged a replacement for the damaged cereal cartons.,delivery
+The truck was unable to access the store because the delivery vehicle was too large.,delivery
+A shipment of frozen desserts was delayed and may no longer meet storage requirements.,delivery
+The supplier delivered short-dated products that were not acceptable for our store.,delivery
+The order was split into multiple shipments but the remaining cartons have not arrived.,delivery
+The delivery team unloaded goods at the customer entrance instead of the goods receiving bay.,delivery
+The stock transfer from the central warehouse has not reached the branch.,delivery
+The supplier missed the confirmed delivery slot for our weekly bakery order.,delivery
+The seal on the incoming food shipment was broken when it reached the store.,delivery
+Our store received cleaning products instead of the ordered paper goods.,delivery
+The delivery note shows 25 units but the truck contained only 18.,delivery
+The supplier has not provided an updated arrival estimate for the delayed shipment.,delivery
+The refrigerated vehicle was not operating during the journey to the store.,delivery
+The return collection for expired stock has not been completed.,delivery
+The distribution centre sent the same pallet twice and omitted another pallet.,delivery
+The supplier delivered the order to the old store address.,delivery
+The delivery arrived after the receiving team had finished its scheduled shift.,delivery
+The cartons were wet when unloaded and some packaged goods are damaged.,delivery
+The store is still waiting for the urgent top-up order confirmed this morning.,delivery
+The supplier's vehicle arrived without the required temperature records for chilled goods.,delivery
+The supplier account manager has not responded to our repeated requests for assistance.,service
+We need help arranging a replacement for the store's damaged promotional display.,service
+The merchandising support team did not visit the branch as scheduled.,service
+Our store manager has been waiting three days for an update on the open support request.,service
+The supplier representative was dismissive when we explained the product quality concern.,service
+Please arrange a training session for staff on the new stock receiving procedure.,service
+The facilities help desk closed our request without confirming that the issue was resolved.,service
+We need guidance on the correct process for returning unsold seasonal products.,service
+The field representative promised to call back but has not contacted the store.,service
+The cleaning contractor has not provided the additional staff agreed for the weekend.,service
+The supplier has not sent a representative to review the repeated packaging complaints.,service
+Our branch needs assistance planning the upcoming in-store product promotion.,service
+The support team transferred our request between departments without taking ownership.,service
+We received conflicting instructions from two different supplier representatives.,service
+The store has not received the updated operating procedure requested last week.,service
+Please help us coordinate a supplier visit to review shelf presentation standards.,service
+The facilities team has not confirmed when the store maintenance visit will take place.,service
+The account manager did not explain the changes to the product return arrangement.,service
+Our request for additional point-of-sale promotional materials has not received a response.,service
+The regional operations team has not followed up on the staffing support request.,service
+We need assistance resolving a disagreement about the supplier's agreed service levels.,service
+The supplier representative arrived but did not have the information requested by the store.,service
+The store team needs clarification on the process for reporting damaged goods.,service
+The customer service desk at the distribution centre was unhelpful with our collection query.,service
+The promised product demonstration for our department staff was cancelled without rearrangement.,service
+We have not received feedback after submitting the store's monthly operational review.,service
+The contractor left the work area untidy and did not complete the agreed cleaning service.,service
+Please assign someone to guide the new branch through the supplier onboarding process.,service
+The regional coordinator has not approved the temporary support requested for stocktaking.,service
+Our store needs advice on organising the upcoming inventory count.,service
+The supplier's field team did not communicate the change to the promotional display plan.,service
+We have asked several times for the updated contact details of our account representative.,service
+The maintenance contractor did not explain which work was completed during the visit.,service
+The support request was marked as resolved even though the store still needs assistance.,service
+Please arrange a review meeting about the service provided to our branch.,service
+The supplier has not provided the product handling guidance promised during onboarding.,service
+Our team needs help coordinating the collection of reusable delivery crates.,service
+The regional support officer has not acknowledged the store's request for operational guidance.,service
+The contractor missed the agreed appointment to inspect the staff facilities.,service
+We need a clear response from the supplier about the support commitments in our agreement.,service
+The point-of-sale terminal freezes whenever a cashier scans a large basket of items.,technical
+The store inventory application is showing negative stock for products that are available.,technical
+Handheld barcode scanners are failing to connect to the store network.,technical
+The electronic shelf labels are not displaying the latest product prices.,technical
+The back-office system cannot synchronise sales data with the central server.,technical
+The receipt printer produces blank receipts after the latest software update.,technical
+The store network disconnects intermittently during peak trading hours.,technical
+The stock management application displays an error when staff submit a stock adjustment.,technical
+The self-checkout machines are not recognising contactless payments.,technical
+The refrigeration monitoring dashboard has stopped receiving temperature readings.,technical
+The store's electronic ordering system fails when we try to submit a replenishment order.,technical
+The barcode scanner reads the same product twice at the checkout.,technical
+The workforce scheduling application will not load the latest staff rota.,technical
+The CCTV monitoring workstation keeps restarting unexpectedly.,technical
+The warehouse handheld devices cannot download the latest picking lists.,technical
+The price-checking kiosk displays a blank screen when a barcode is scanned.,technical
+The payment terminal is unable to establish a connection with the payment service.,technical
+The inventory dashboard has not refreshed since yesterday's overnight update.,technical
+The label printer is cutting off the product description and barcode.,technical
+The store server reports low disk space and several applications are running slowly.,technical
+The supplier portal rejects valid login details for all users at our branch.,technical
+The sales reporting system produces different totals from the point-of-sale records.,technical
+The automated stock replenishment interface is not sending orders to the central system.,technical
+The handheld stocktaking application closes whenever a user submits a counted quantity.,technical
+The backup internet connection does not activate when the main connection fails.,technical
+The digital signage screens are not receiving updated promotional content.,technical
+The access control system is failing to recognise authorised staff cards.,technical
+The store management application returns a database connection error.,technical
+The weighing scale at the fresh food counter is not communicating with the checkout.,technical
+The central inventory system is duplicating stock transfer records.,technical
+The cold-room temperature sensor is sending unusually high readings despite a manual check.,technical
+The staff time-and-attendance terminal is not uploading clock-in records.,technical
+The network printer cannot be found by computers in the administration office.,technical
+The POS software does not apply the configured discount to eligible products.,technical
+The store tablet application crashes when managers open the daily performance report.,technical
+The digital ordering screen in the cafe department is not responding to touch.,technical
+The automated gate sensor is not detecting vehicles at the goods receiving entrance.,technical
+The product master data interface has stopped updating descriptions and barcodes.,technical
+The store Wi-Fi access points are dropping connections across the sales floor.,technical
+The backup power monitoring system is not reporting the status of the store generator.,technical

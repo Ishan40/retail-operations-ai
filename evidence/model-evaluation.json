@@ -1,0 +1,13 @@
+{
+  "modelVersion": "retail-operations-v1",
+  "test_count": 40,
+  "billing_test_count": 10,
+  "multiclass_classification_metrics": {
+    "accuracy": {
+      "value": 0.875
+    },
+    "billing_recall": {
+      "value": 1.0
+    }
+  }
+}

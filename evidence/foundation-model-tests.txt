@@ -1,0 +1,53 @@
+test_high_urgency_delivery_is_escalated (test_action_escalation.TestActionEscalation.test_high_urgency_delivery_is_escalated) ... ok
+test_low_urgency_service_is_not_escalated (test_action_escalation.TestActionEscalation.test_low_urgency_service_is_not_escalated) ... ok
+test_manual_review_triggers_escalation (test_action_escalation.TestActionEscalation.test_manual_review_triggers_escalation) ... ok
+test_missing_manual_review_defaults_to_false (test_action_escalation.TestActionEscalation.test_missing_manual_review_defaults_to_false) ... ok
+test_invalid_enum_values_are_rejected (test_action_validation.TestActionValidation.test_invalid_enum_values_are_rejected) ... ok
+test_invalid_event_does_not_reach_action_processing (test_action_validation.TestActionValidation.test_invalid_event_does_not_reach_action_processing) ... ok
+test_missing_complaint_id_is_rejected (test_action_validation.TestActionValidation.test_missing_complaint_id_is_rejected) ... ok
+test_missing_detail_is_rejected (test_action_validation.TestActionValidation.test_missing_detail_is_rejected) ... ok
+test_string_false_is_rejected (test_action_validation.TestActionValidation.test_string_false_is_rejected) ... ok
+test_valid_event_is_accepted (test_action_validation.TestActionValidation.test_valid_event_is_accepted) ... ok
+test_bedrock_failure_marks_complaint_failed (test_analyze_bedrock_failure.TestAnalyzeBedrockFailure.test_bedrock_failure_marks_complaint_failed) ... ok
+test_unsafe_model_output_does_not_reach_downstream (test_analyze_output_safety_integration.TestAnalyzeOutputSafetyIntegration.test_unsafe_model_output_does_not_reach_downstream) ... ok
+test_pii_is_masked_before_model_inference (test_analyze_pii_integration.TestAnalyzePIIIntegration.test_pii_is_masked_before_model_inference) ... ok
+test_real_classifier_drives_manual_review (test_analyze_sagemaker_integration.TestLocalClassifierIntegration.test_real_classifier_drives_manual_review) ... skipped 'Local classifier endpoint is not configured'
+test_compliance_category_overrides_sagemaker (test_analyze_sagemaker_integration.TestSageMakerIntegration.test_compliance_category_overrides_sagemaker) ... ok
+test_low_confidence_requires_manual_review (test_analyze_sagemaker_integration.TestSageMakerIntegration.test_low_confidence_requires_manual_review) ... ok
+test_sagemaker_category_overrides_ordinary_bedrock_category (test_analyze_sagemaker_integration.TestSageMakerIntegration.test_sagemaker_category_overrides_ordinary_bedrock_category) ... ok
+test_email_in_summary_is_rejected (test_output_safety.TestOutputSafety.test_email_in_summary_is_rejected) ... ok
+test_national_id_in_summary_is_rejected (test_output_safety.TestOutputSafety.test_national_id_in_summary_is_rejected) ... ok
+test_passport_in_summary_is_rejected (test_output_safety.TestOutputSafety.test_passport_in_summary_is_rejected) ... ok
+test_payment_card_in_summary_is_rejected (test_output_safety.TestOutputSafety.test_payment_card_in_summary_is_rejected) ... ok
+test_phone_in_recommended_action_is_rejected (test_output_safety.TestOutputSafety.test_phone_in_recommended_action_is_rejected) ... ok
+test_safe_output_is_accepted (test_output_safety.TestOutputSafety.test_safe_output_is_accepted) ... ok
+test_sensitive_context_without_identifier_is_accepted (test_output_safety.TestOutputSafety.test_sensitive_context_without_identifier_is_accepted) ... ok
+test_credit_card_masking (test_pii_protection.TestPIIProtection.test_credit_card_masking) ... ok
+test_email_masking (test_pii_protection.TestPIIProtection.test_email_masking) ... ok
+test_invalid_empty_message (test_pii_protection.TestPIIProtection.test_invalid_empty_message) ... ok
+test_invalid_non_string_message (test_pii_protection.TestPIIProtection.test_invalid_non_string_message) ... ok
+test_normal_message (test_pii_protection.TestPIIProtection.test_normal_message) ... ok
+test_passport_number_masking (test_pii_protection.TestPIIProtection.test_passport_number_masking) ... ok
+test_phone_masking (test_pii_protection.TestPIIProtection.test_phone_masking) ... ok
+test_sensitive_context_without_actual_identifier (test_pii_protection.TestPIIProtection.test_sensitive_context_without_actual_identifier) ... ok
+test_sri_lankan_nic_masking (test_pii_protection.TestPIIProtection.test_sri_lankan_nic_masking) ... ok
+test_aws_failure_returns_safe_500_response (test_query_failure.TestQueryFailure.test_aws_failure_returns_safe_500_response) ... ok
+test_invokes_endpoint_with_expected_request (test_sagemaker_runtime.TestSageMakerRuntime.test_invokes_endpoint_with_expected_request) ... ok
+test_rejects_invalid_category (test_sagemaker_runtime.TestSageMakerRuntime.test_rejects_invalid_category) ... ok
+test_requires_endpoint_name_in_live_mode (test_sagemaker_runtime.TestSageMakerRuntime.test_requires_endpoint_name_in_live_mode) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 0.015s
+
+OK (skipped=1)
+{"level": "INFO", "message": "Analyze started", "complaintId": "complaint-bedrock-failure-001", "s3Bucket": "test-bucket", "s3Key": "complaints/test.json"}
+{"level": "INFO", "message": "Calling Bedrock Converse", "modelProvider": "bedrock", "modelId": "global.anthropic.claude-haiku-4-5-20251001-v1:0", "guardrailConfigured": false, "attempt": 1}
+{"level": "ERROR", "message": "Analyze AWS dependency failure", "complaintId": "complaint-bedrock-failure-001", "errorType": "ClientError", "error": "An error occurred (ServiceUnavailableException) when calling the Converse operation: Simulated Bedrock service outage"}
+{"level": "INFO", "message": "Analyze started", "complaintId": "complaint-test-001", "s3Bucket": "test-bucket", "s3Key": "complaints/test.json"}
+{"level": "ERROR", "message": "Analyze validation/parsing failure", "complaintId": "complaint-test-001", "errorType": "ValueError", "error": "'summary' contains potential sensitive information: email"}
+{"level": "WARNING", "message": "PII detected and masked before model inference", "detectedTypes": ["email", "phone"]}
+{"level": "INFO", "message": "Retail operations analysis completed", "classifierCategory": "service", "classifierScore": 0.9, "finalCategory": "service", "manualReview": false}
+{"level": "INFO", "message": "Retail operations analysis completed", "classifierCategory": "delivery", "classifierScore": 0.9, "finalCategory": "compliance", "manualReview": false}
+{"level": "INFO", "message": "Retail operations analysis completed", "classifierCategory": "delivery", "classifierScore": 0.3, "finalCategory": "other", "manualReview": true}
+{"level": "INFO", "message": "Retail operations analysis completed", "classifierCategory": "delivery", "classifierScore": 0.9, "finalCategory": "delivery", "manualReview": false}
+{"level": "ERROR", "message": "Complaint query AWS dependency failure", "errorType": "ClientError", "error": "An error occurred (InternalServerError) when calling the GetItem operation: Sensitive internal AWS error details"}

@@ -1,0 +1,1 @@
+/home/cloudshell-user/retail-operations-ai/foundation-model/template.yaml is a valid SAM Template

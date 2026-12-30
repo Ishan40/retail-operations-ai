@@ -13,7 +13,7 @@ This document maps the implementation to the Applied AI Deployment assessment cr
 | Model registry, versioning and approval (10) | Model package and registration configuration in `custom-ml/registry.yaml` and pipeline definition. Candidate registration is configured for pending manual approval. | Configuration implemented; no live model package registered or approved in AWS. |
 | Separate CI/CD deployment workflow (10) | `.github/workflows/deploy-approved.yml`, `custom-ml/scripts/deploy-approved.sh` and `custom-ml/github-deploy-iam.yaml`. | Workflow and IAM configuration implemented; GitHub Actions deployment not executed. |
 | Authenticated inference and deployed model verification (7) | `custom-ml/src/serve.py` provides local HTTP inference. The intended SageMaker endpoint uses AWS IAM-based invocation. Container evidence: `evidence/container-smoke-test.txt`. | Local container inference and classifier-to-analysis integration tested; see `evidence/local-classifier-integration.txt`. Local HTTP endpoint is not authenticated; no deployed authenticated SageMaker endpoint was verified. |
-| Rollback strategy and verification (2) | Deployment script includes CloudFormation rollback handling and post-deployment verification. Rollback-wait behaviour was tested separately with local test scenarios. | Local rollback-wait scenarios tested separately; no live AWS rollback performed. |
+| Rollback strategy and verification (3) | Deployment script includes CloudFormation rollback handling and post-deployment verification. Rollback-wait behaviour was tested separately with local test scenarios. | Local rollback-wait scenarios tested separately; no live AWS rollback performed. |
 
 ## B. Foundation Model Integration — 40 marks
 
